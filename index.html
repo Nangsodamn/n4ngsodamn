@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adrian Portfolio</title>
+
+<style>
+
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+scroll-behavior:smooth;
+}
+
+/* BODY */
+
+body{
+background:#0f172a;
+color:white;
+transition:.4s;
+overflow-x:hidden;
+}
+
+body.light{
+background:#f4f6fb;
+color:#111;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 10%;
+position:sticky;
+top:0;
+z-index:1000;
+background:rgba(2,6,23,.8);
+backdrop-filter:blur(12px);
+}
+
+body.light nav{
+background:rgba(255,255,255,.85);
+backdrop-filter:blur(12px);
+}
+
+nav h2{
+color:#38bdf8;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:500;
+}
+
+body.light nav ul li a{
+color:#111;
+}
+
+nav ul li a:hover{
+color:#38bdf8;
+}
+
+/* MOBILE */
+
+.menu{
+display:none;
+font-size:26px;
+cursor:pointer;
+}
+
+@media(max-width:768px){
+
+nav ul{
+position:absolute;
+top:70px;
+left:0;
+width:100%;
+flex-direction:column;
+align-items:center;
+display:none;
+padding:20px 0;
+background:rgba(2,6,23,.8);
+backdrop-filter:blur(15px);
+}
+
+body.light nav ul{
+background:rgba(255,255,255,.9);
+}
+
+nav ul.active{
+display:flex;
+}
+
+.menu{
+display:block;
+}
+
+}
+
+/* HERO */
+
+.hero{
+height:90vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+z-index:2;
+}
+
+/* RGB PROFILE */
+
+.profile-frame{
+padding:5px;
+border-radius:50%;
+background:linear-gradient(45deg,red,orange,yellow,green,cyan,blue,violet);
+background-size:400%;
+animation:rgb 6s linear infinite;
+}
+
+@keyframes rgb{
+0%{background-position:0%}
+100%{background-position:400%}
+}
+
+.hero img{
+width:160px;
+height:160px;
+border-radius:50%;
+display:block;
+}
+
+/* NAME + VERIFIED */
+
+.name{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:6px;
+font-size:28px;
+font-weight:bold;
+margin-top:12px;
+}
+
+.badge{
+display:flex;
+align-items:center;
+justify-content:center;
+width:20px;
+height:20px;
+}
+
+.badge svg{
+width:100%;
+height:100%;
+animation:badgeGlow 2s infinite alternate;
+}
+
+@keyframes badgeGlow{
+from{filter:drop-shadow(0 0 3px #3ea6ff)}
+to{filter:drop-shadow(0 0 10px #3ea6ff)}
+}
+
+/* HERO TEXT */
+
+.hero h1{
+font-size:45px;
+margin-top:10px;
+}
+
+.hero span{
+color:#38bdf8;
+}
+
+.hero p{
+font-size:22px;
+margin-top:20px;
+}
+
+/* STATUS */
+
+.status-bar{
+margin-top:18px;
+display:flex;
+gap:20px;
+align-items:center;
+justify-content:center;
+font-size:14px;
+opacity:.9;
+}
+
+/* SECTION */
+
+section{
+padding:80px 10%;
+z-index:2;
+}
+
+section h2{
+text-align:center;
+margin-bottom:40px;
+font-size:35px;
+color:#38bdf8;
+}
+
+/* ABOUT */
+
+.about{
+max-width:700px;
+margin:auto;
+text-align:center;
+line-height:1.7;
+}
+
+/* SKILLS */
+
+.skills{
+max-width:600px;
+margin:auto;
+}
+
+.skill{
+margin-bottom:20px;
+}
+
+.bar{
+width:100%;
+height:10px;
+background:#1e293b;
+border-radius:5px;
+overflow:hidden;
+}
+
+.fill{
+height:10px;
+background:#38bdf8;
+width:0;
+transition:1s;
+}
+
+/* PROJECTS */
+
+.projects{
+display:flex;
+flex-wrap:wrap;
+gap:25px;
+justify-content:center;
+}
+
+.project{
+width:260px;
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(10px);
+border-radius:12px;
+overflow:hidden;
+transition:.3s;
+}
+
+.project:hover{
+transform:translateY(-10px);
+}
+
+.project img{
+width:100%;
+height:150px;
+object-fit:cover;
+}
+
+.project h3{
+padding:12px;
+color:#38bdf8;
+}
+
+.project p{
+padding:0 12px 14px;
+font-size:14px;
+}
+
+/* CONTACT */
+
+.contact{
+text-align:center;
+}
+
+.contact button{
+margin-top:20px;
+padding:12px 30px;
+background:#38bdf8;
+border:none;
+border-radius:5px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:25px;
+background:rgba(2,6,23,.8);
+backdrop-filter:blur(10px);
+margin-top:40px;
+}
+
+body.light footer{
+background:rgba(220,220,220,.8);
+}
+
+/* RAIN */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:1;
+pointer-events:none;
+}
+
+.toggle{
+cursor:pointer;
+font-size:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="rain"></canvas>
+
+<audio id="bgmusic" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<nav>
+
+<h2>Nang</h2>
+
+<ul id="nav">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<div>
+<span class="toggle" onclick="mode()">🌙</span>
+<span class="menu" onclick="menu()">☰</span>
+</div>
+
+</nav>
+
+<section class="hero" id="home">
+
+<div class="profile-frame">
+<img src="https://i.imgur.com/BM7zn3z.jpeg">
+</div>
+
+<div class="name">
+Nang
+<div class="badge">
+<svg viewBox="0 0 24 24" fill="#3ea6ff">
+<path d="M12 2l2.2 2.7 3.5-.4 1 3.4 3.1 1.8-1.5 3.2 1.5 3.2-3.1 1.8-1 3.4-3.5-.4L12 22l-2.2-2.7-3.5.4-1-3.4L2.2 14.5l1.5-3.2-1.5-3.2 3.1-1.8 1-3.4 3.5.4z"/>
+<path fill="white" d="M10 13l-2-2-1.4 1.4L10 15.8l7-7-1.4-1.4z"/>
+</svg>
+</div>
+</div>
+
+<h1>Hello I'm <span>Adrian</span></h1>
+
+<p>I am a <span id="typing"></span></p>
+
+<div class="status-bar">
+<div>🇵🇭 <span id="ph-time"></span></div>
+<div>🔋 <span id="battery">--%</span></div>
+</div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>ABOUT ME</h2>
+<div class="about">
+<p>
+I'm Adrian Ng, 21 years old from Philippines.
+First year college at Bestlink College.
+Self learning student passionate about coding.
+</p>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<h2>Skills</h2>
+
+<div class="skills">
+
+<div class="skill">
+<p>HTML</p>
+<div class="bar"><div class="fill" data-skill="90%"></div></div>
+</div>
+
+<div class="skill">
+<p>CSS</p>
+<div class="bar"><div class="fill" data-skill="85%"></div></div>
+</div>
+
+<div class="skill">
+<p>JavaScript</p>
+<div class="bar"><div class="fill" data-skill="70%"></div></div>
+</div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+
+<h2>MORE ABOUT ME</h2>
+
+<div class="projects">
+
+<div class="project">
+<img src="https://i.imgur.com/ozLgFXo.jpg">
+<h3>My Asawa</h3>
+<p>Riandall Zablan</p>
+</div>
+
+<div class="project">
+<img src="https://i.imgur.com/9cNsoNn.jpg">
+<h3>Friends</h3>
+<p>O Block w/ 7 Lions</p>
+</div>
+
+<div class="project">
+<img src="https://i.imgur.com/CVwUV9J.jpg">
+<h3>Facebook</h3>
+<p>Message me on Facebook</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<h2>Contact</h2>
+
+<div class="contact">
+<p>Email: adriannang2004@email.com</p>
+<button onclick="hello()">Send Message</button>
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Adrian Portfolio</p>
+</footer>
+
+<script>
+
+/* MENU */
+
+function menu(){
+document.getElementById("nav").classList.toggle("active");
+}
+
+/* DARK MODE */
+
+function mode(){
+document.body.classList.toggle("light");
+}
+
+/* ALERT */
+
+function hello(){
+alert("Thanks for visiting my portfolio!");
+}
+
+/* MUSIC */
+
+document.addEventListener("click",()=>{
+document.getElementById("bgmusic").play();
+},{once:true});
+
+/* TYPING */
+
+const words=["Web Developer","Student","Designer"];
+let i=0,j=0,del=false;
+
+function type(){
+
+let word=words[i];
+
+if(!del){
+j++;
+}else{
+j--;
+}
+
+document.getElementById("typing").textContent=word.substring(0,j);
+
+if(j==word.length){
+del=true;
+setTimeout(type,1000);
+return;
+}
+
+if(j==0){
+del=false;
+i=(i+1)%words.length;
+}
+
+setTimeout(type,120);
+
+}
+
+type();
+
+/* PH TIME */
+
+function updatePHTime(){
+
+const time=new Date().toLocaleTimeString("en-PH",{
+timeZone:"Asia/Manila"
+});
+
+document.getElementById("ph-time").textContent=time;
+
+}
+
+setInterval(updatePHTime,1000);
+updatePHTime();
+
+/* BATTERY */
+
+if(navigator.getBattery){
+
+navigator.getBattery().then(battery=>{
+
+function updateBattery(){
+
+let level=Math.round(battery.level*100);
+let charging=battery.charging?" ⚡":"";
+
+document.getElementById("battery").textContent=level+"%"+charging;
+
+}
+
+updateBattery();
+
+battery.addEventListener("levelchange",updateBattery);
+battery.addEventListener("chargingchange",updateBattery);
+
+});
+
+}
+
+/* SKILL ANIMATION */
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+
+entry.target.style.width=entry.target.dataset.skill;
+
+}
+});
+});
+
+document.querySelectorAll(".fill").forEach(el=>{
+observer.observe(el);
+});
+
+/* RAIN */
+
+const canvas=document.getElementById("rain");
+const ctx=canvas.getContext("2d");
+
+let w,h;
+
+function resize(){
+w=canvas.width=window.innerWidth;
+h=canvas.height=window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize",resize);
+
+let rain=Array.from({length:120},()=>({
+x:Math.random()*w,
+y:Math.random()*h,
+l:Math.random()*20,
+s:Math.random()*4
+}));
+
+function draw(){
+
+ctx.clearRect(0,0,w,h);
+
+ctx.strokeStyle="rgba(174,194,224,0.5)";
+ctx.lineWidth=1;
+
+rain.forEach(r=>{
+ctx.beginPath();
+ctx.moveTo(r.x,r.y);
+ctx.lineTo(r.x,r.y+r.l);
+ctx.stroke();
+
+r.y+=r.s;
+
+if(r.y>h){
+r.y=-20;
+}
+});
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+</script>
+
+</body>
+</html>
